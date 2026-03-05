@@ -1,0 +1,26 @@
+@layout()
+  <div class="form-container">
+    <div>
+      <h1> Confirm account </h1>
+      <p>
+        Entrer le code otp réçu par le mail
+      </p>
+    </div>
+
+    <div>
+      @form({ route: 'new_account.store', method: 'POST' })
+        <div>
+          @field.root({ name: 'otp' })
+            @!field.label({ text: 'Your otp' })
+            @!input.control()
+            @!field.error()
+          @end
+        </div>
+
+        <div>
+          @!button({ text: 'Confirm', type: 'submit' })
+        </div>
+      @end
+    </div>
+  </div>
+@end
